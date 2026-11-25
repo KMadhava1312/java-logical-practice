@@ -1,4 +1,4 @@
-package com.mad.tech;
+ package com.mad.tech;
 
 import java.util.Arrays;
 import java.util.stream.IntStream;
