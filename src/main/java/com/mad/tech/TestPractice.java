@@ -1,26 +1,43 @@
 package com.mad.tech;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
-
 public class TestPractice {
 	public static void main(String[] args) {
-		List<Integer> integers = new ArrayList<Integer>(Arrays.asList(1, 24, 57, 10, 5, 98, 100, 47, 89, 36, 58));
-		// Collections.sort(integers);
-		Collections.sort(integers, new NumberComarator1());
-		System.out.println(integers);
+
 	}
 
 }
 
-class NumberComarator1 implements Comparator<Integer> {
+class Staff {
+	private int id;
+	private String name;
+	private String department;
+	private double salary;
 
-	@Override
-	public int compare(Integer o1, Integer o2) {
-		return (o1 < o2) ? -1 : (o2 < o1) ? 1 : 0;
+	public Staff(int id, String name, String department, double salary) {
+		this.id = id;
+		this.name = name;
+		this.department = department;
+		this.salary = salary;
 	}
 
+	public int getId() {
+		return id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public String getDepartment() {
+		return department;
+	}
+
+	public double getSalary() {
+		return salary;
+	}
+
+	@Override
+	public String toString() {
+		return id + " | " + name + " | " + department + " | " + salary;
+	}
 }

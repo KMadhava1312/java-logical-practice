@@ -7,7 +7,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public class TestPractice2 {
 	public static void main(String[] args) {
@@ -57,12 +56,39 @@ public class TestPractice2 {
 
 		// 1. Salary ascending
 		list.sort(Comparator.comparingDouble(Employee::getSalary));
-
+ 
 		// 2. Salary descending
 		list.sort(Comparator.comparingDouble(Employee::getSalary).reversed());
 
 		// 3. Name alphabetical order
 		list.sort(Comparator.comparing(Employee::getName));
+		
+		//Interviewer: Suppose two employees have the same salary. Sort them using these conditions:
+			//1. First, salary in ascending order.
+
+			//2. If salary is equal, sort by employee name alphabetically.
+
+			List<Employee> sortedList = list.stream()
+			    .sorted(
+			        Comparator.comparingDouble(Employee::getSalary)
+			                  .thenComparing(Employee::getName)
+			    )
+			    .collect(Collectors.toList());
+
+			sortedList.forEach(System.out::println);
+
+
+			//============================================
+			List<Employee> sortedList1 = list.stream()
+			    .sorted(
+			        Comparator.comparingDouble(Employee::getSalary).reversed()
+			                  .thenComparing(Employee::getName)
+			    )
+			    .collect(Collectors.toList());
+
+			sortedList1.forEach(System.out::println);
+		
+		//-------------------------------------------------------------------------------------------------------------------
 
 		// Remove duplicates and sort
 
@@ -82,9 +108,103 @@ public class TestPractice2 {
 
 		// Multiple-field sorting
 
-		// Map sorting by key
+		// Map sorting by key 
 
 		// Map sorting by value
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		Collections.sort(list, Comparator.comparingDouble(Employee::getSalary).reversed());
+		
+		Collections.sort(list, Comparator.comparing(Employee::getName));
+		
+		
+		
+		
+		
+		 //1. remove duplicate the list,
+		 //2. sort the list
+		 //3.find largest and second-highest, 3rd-highest elements from the list
+
+			List<Integer> numbers1 = new ArrayList<>(Arrays.asList(10, 20, 10, 40, 30, 20, 50, 60, 50, 70));
+			System.out.println("after ........distElements......................"+numbers1);
+			List<Integer> distElements = numbers1.stream().distinct().collect(Collectors.toList());
+			System.out.println("after ........distElements......................"+distElements);
+			System.out.println("Before sorting");
+			List<Integer> sortElet = distElements.stream().sorted().collect(Collectors.toList());
+			System.out.println("After sorting......"+sortElet);
+			
+			//3.find largest and second-highest, 3rd-highest elements from the list
+			
+			List<Integer> sortEletRev = distElements.stream().sorted(Comparator.reverseOrder()).collect(Collectors.toList());
+			
+			System.out.println("largest...................."+sortEletRev);
+			
+			Integer largest = distElements.stream().sorted(Comparator.reverseOrder()).skip(0).findFirst().orElse(null);
+			System.out.println("largest...................."+largest);
+		
+			
+			Integer s2Condlargest = distElements.stream().sorted(Comparator.reverseOrder()).skip(1).findFirst().orElse(null);
+			System.out.println("largest...................."+s2Condlargest);
+		
+			
+			Integer t3rdlargest = distElements.stream().sorted(Comparator.reverseOrder()).skip(2).findFirst().orElse(null);
+			System.out.println("largest...................."+t3rdlargest);
+			
+			//Interviewer: Given a list of integers, find the second-highest number without using sorted().
+
+		
+			List<Integer> numbersMad = Arrays.asList(10, 20, 10, 40, 30, 20, 50, 60, 50, 70);
+			Integer secondHighest = numbers.stream().distinct().reduce((a, b) -> a > b ? a : b).orElse(null);
+			System.out.println(secondHighest);
+		
+			
+			employees.sort(Comparator.comparing(Employee::getDepartment).thenComparing(Employee::getSalary).reversed()).thenComparing(Employee::getName));
+		
+		
+		
+		
+		
+		
+		
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 
 	}
 }
